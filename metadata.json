@@ -1,0 +1,6 @@
+{
+  "name": "분실물 보관 관리대장",
+  "description": "분실물 등록·반환 상태 관리 및 보관 기한·이관 대상 여부를 계산하는 단일 HTML 관리 도구",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
