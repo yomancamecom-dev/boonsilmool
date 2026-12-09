@@ -209,7 +209,7 @@
 
       /* Page Layout */
       .page-container {
-        max-width: 1200px;
+        max-width: 1280px;
         margin: 0 auto;
         padding: 32px 24px 64px;
       }
@@ -286,7 +286,7 @@
       /* Main 2-Column Workspace */
       .workspace-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
         gap: 24px;
         align-items: start;
       }
@@ -403,9 +403,81 @@
         display: none;
       }
 
+      .photo-upload-row {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-hairline);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .photo-input-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .file-input-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+      }
+
+      .photo-preview-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .photo-preview-wrap[hidden] {
+        display: none;
+      }
+
+      .photo-preview-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+        object-fit: cover;
+        border: 1px solid var(--border-hairline);
+        background-color: var(--bg-subtle);
+      }
+
       /* Toolbar & Filter Controls */
-      .list-toolbar {
+      .list-header-bar {
         padding: 16px 24px;
+        border-top: 1px solid var(--border-hairline);
+        border-bottom: 1px solid var(--border-hairline);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .list-header-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .list-utility-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .list-toolbar {
+        padding: 14px 24px;
         border-bottom: 1px solid var(--border-hairline);
         display: flex;
         flex-wrap: wrap;
@@ -512,6 +584,53 @@
         border-bottom: 0;
       }
 
+      .item-cell-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 160px;
+      }
+
+      .item-thumb-btn {
+        padding: 0;
+        border: 1px solid var(--border-hairline);
+        border-radius: 6px;
+        background-color: var(--bg-subtle);
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        overflow: hidden;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .item-thumb-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .item-thumb-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .item-thumb-empty {
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+        border: 1px solid var(--border-hairline);
+        background-color: var(--bg-subtle);
+        color: #94a3b8;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
       .item-name-cell {
         font-weight: 600;
         color: var(--text-primary);
@@ -528,6 +647,61 @@
         font-size: 12px;
         color: var(--text-muted);
         white-space: nowrap;
+      }
+
+      .expiry-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      .badge-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: nowrap;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.4;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border: 1px solid transparent;
+      }
+
+      .badge-dday {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .badge-dday.is-normal {
+        background-color: var(--bg-subtle);
+        color: var(--text-secondary);
+        border-color: var(--border-hairline);
+      }
+
+      .badge-dday.is-soon {
+        background-color: #fffbeb;
+        color: #b45309;
+        border-color: #fde68a;
+      }
+
+      .badge-dday.is-urgent {
+        background-color: var(--status-transfer-bg);
+        color: var(--status-transfer);
+        border-color: #fecaca;
+      }
+
+      .badge-transfer {
+        background-color: var(--status-transfer);
+        color: #ffffff;
       }
 
       .status-text {
@@ -549,6 +723,50 @@
         align-items: center;
         justify-content: flex-end;
         gap: 6px;
+      }
+
+      /* Photo Preview Modal */
+      .photo-modal {
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-lg);
+        padding: 0;
+        max-width: min(92vw, 540px);
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+      }
+
+      .photo-modal::backdrop {
+        background-color: rgba(15, 23, 42, 0.55);
+      }
+
+      .photo-modal-header {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border-hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .photo-modal-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .photo-modal-body {
+        padding: 18px;
+        display: flex;
+        justify-content: center;
+        background-color: var(--bg-canvas);
+      }
+
+      .photo-modal-img {
+        max-width: 100%;
+        max-height: 65vh;
+        border-radius: var(--radius-md);
+        object-fit: contain;
       }
 
       .empty-state {
@@ -825,6 +1043,27 @@
                 </div>
               </div>
 
+              <div class="photo-upload-row">
+                <div class="photo-input-group">
+                  <label for="itemPhoto" class="btn btn-secondary btn-sm">사진 첨부 (선택)</label>
+                  <input
+                    type="file"
+                    id="itemPhoto"
+                    name="itemPhoto"
+                    accept="image/*"
+                    class="file-input-hidden"
+                  />
+                  <span id="photoFileName" class="meta-text">첨부된 사진 없음 (자동 축소 저장)</span>
+                </div>
+
+                <div id="photoPreviewWrap" class="photo-preview-wrap" hidden>
+                  <img id="photoPreviewImg" class="photo-preview-img" alt="첨부 사진 미리보기" />
+                  <button type="button" id="clearPhotoBtn" class="btn btn-ghost-danger">
+                    사진 제거
+                  </button>
+                </div>
+              </div>
+
               <div id="registerError" class="form-error" role="alert" aria-live="polite"></div>
 
               <div class="form-actions">
@@ -834,7 +1073,19 @@
             </form>
           </div>
 
-          <div id="list-section" class="list-toolbar">
+          <div id="list-section" class="list-header-bar">
+            <h3 class="list-header-title">보관 물품 목록</h3>
+            <div class="list-utility-actions">
+              <button type="button" id="seedSampleBtn" class="btn btn-secondary btn-sm">
+                샘플 데이터 넣기
+              </button>
+              <button type="button" id="exportCsvBtn" class="btn btn-secondary btn-sm">
+                CSV(엑셀)로 다운로드
+              </button>
+            </div>
+          </div>
+
+          <div class="list-toolbar">
             <div class="segmented" role="tablist" aria-label="상태 필터">
               <button
                 type="button"
@@ -966,26 +1217,50 @@
       </div>
     </footer>
 
+    <dialog id="photoModal" class="photo-modal" aria-labelledby="photoModalTitle">
+      <div class="photo-modal-header">
+        <h3 id="photoModalTitle" class="photo-modal-title">첨부 사진</h3>
+        <button type="button" id="closePhotoModalBtn" class="btn btn-secondary btn-sm">닫기</button>
+      </div>
+      <div class="photo-modal-body">
+        <img id="photoModalImg" class="photo-modal-img" alt="확대 사진" />
+      </div>
+    </dialog>
+
     <script>
       (function () {
         'use strict';
 
         var STORAGE_KEY = 'lost_and_found_items_v1';
+        var DEFAULT_EXPIRY_DAYS = 14;
         var currentFilter = '전체';
         var searchTerm = '';
+        var pendingPhotoDataUrl = '';
 
         var registerForm = document.getElementById('registerForm');
         var itemNameInput = document.getElementById('itemName');
         var itemCategoryInput = document.getElementById('itemCategory');
         var foundLocationInput = document.getElementById('foundLocation');
+        var itemPhotoInput = document.getElementById('itemPhoto');
+        var photoFileName = document.getElementById('photoFileName');
+        var photoPreviewWrap = document.getElementById('photoPreviewWrap');
+        var photoPreviewImg = document.getElementById('photoPreviewImg');
+        var clearPhotoBtn = document.getElementById('clearPhotoBtn');
         var registerError = document.getElementById('registerError');
         var focusRegisterBtn = document.getElementById('focusRegisterBtn');
 
         var listContainer = document.getElementById('listContainer');
         var searchInput = document.getElementById('searchInput');
         var filterButtons = document.querySelectorAll('[data-filter]');
+        var seedSampleBtn = document.getElementById('seedSampleBtn');
+        var exportCsvBtn = document.getElementById('exportCsvBtn');
         var downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
         var clearReturnedBtn = document.getElementById('clearReturnedBtn');
+
+        var photoModal = document.getElementById('photoModal');
+        var photoModalTitle = document.getElementById('photoModalTitle');
+        var photoModalImg = document.getElementById('photoModalImg');
+        var closePhotoModalBtn = document.getElementById('closePhotoModalBtn');
 
         var statTotal = document.getElementById('statTotal');
         var statHolding = document.getElementById('statHolding');
@@ -1062,13 +1337,132 @@
         }
 
         function formatDisplayDate(isoString) {
-          if (!isoString) return '-';
+          if (!isoString) return '';
+          if (/^\d{4}-\d{2}-\d{2}$/.test(isoString)) return isoString;
           var d = new Date(isoString);
-          if (isNaN(d.getTime())) return '-';
+          if (isNaN(d.getTime())) return '';
           var y = d.getFullYear();
           var m = String(d.getMonth() + 1).padStart(2, '0');
           var day = String(d.getDate()).padStart(2, '0');
           return y + '-' + m + '-' + day;
+        }
+
+        function getExpiryMeta(item) {
+          var regDate = formatDisplayDate(item.createdAt) || getTodayISO();
+          var expiryDate = addDaysISO(regDate, DEFAULT_EXPIRY_DAYS);
+          var todayMs = parseUtcDayMs(getTodayISO());
+          var expiryMs = parseUtcDayMs(expiryDate);
+          var msPerDay = 24 * 60 * 60 * 1000;
+          var diffDays = Math.round((expiryMs - todayMs) / msPerDay);
+          var isReturned = item.status === '반환 완료';
+          var isTransferTarget = !isReturned && diffDays <= 0;
+
+          var ddayText = '';
+          if (!isReturned) {
+            if (diffDays === 0) {
+              ddayText = 'D-Day';
+            } else if (diffDays > 0) {
+              ddayText = 'D-' + diffDays;
+            } else {
+              ddayText = 'D+' + Math.abs(diffDays);
+            }
+          }
+
+          return {
+            regDate: regDate,
+            expiryDate: expiryDate,
+            diffDays: diffDays,
+            ddayText: ddayText,
+            isTransferTarget: isTransferTarget
+          };
+        }
+
+        function getFilteredItems() {
+          var items = loadItems();
+          var query = searchTerm.trim().toLowerCase();
+          return items.filter(function (item) {
+            if (currentFilter !== '전체' && item.status !== currentFilter) {
+              return false;
+            }
+            if (!query) return true;
+            return (
+              item.name.toLowerCase().indexOf(query) !== -1 ||
+              item.category.toLowerCase().indexOf(query) !== -1 ||
+              item.location.toLowerCase().indexOf(query) !== -1
+            );
+          });
+        }
+
+        function resetPhotoSelection() {
+          pendingPhotoDataUrl = '';
+          itemPhotoInput.value = '';
+          photoFileName.textContent = '첨부된 사진 없음 (자동 축소 저장)';
+          photoPreviewImg.removeAttribute('src');
+          photoPreviewWrap.hidden = true;
+        }
+
+        function compressImageFile(file) {
+          return new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onload = function (loadEvent) {
+              var img = new Image();
+              img.onload = function () {
+                var maxDim = 220;
+                var width = img.width;
+                var height = img.height;
+                if (width > height && width > maxDim) {
+                  height = Math.round((height * maxDim) / width);
+                  width = maxDim;
+                } else if (height >= width && height > maxDim) {
+                  width = Math.round((width * maxDim) / height);
+                  height = maxDim;
+                }
+                var canvas = document.createElement('canvas');
+                canvas.width = Math.max(1, width);
+                canvas.height = Math.max(1, height);
+                var ctx = canvas.getContext('2d');
+                if (!ctx) {
+                  reject(new Error('Canvas context unavailable'));
+                  return;
+                }
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL('image/jpeg', 0.72));
+              };
+              img.onerror = function () {
+                reject(new Error('이미지 파일을 읽을 수 없습니다.'));
+              };
+              img.src = loadEvent.target.result;
+            };
+            reader.onerror = function () {
+              reject(new Error('파일을 불러오지 못했습니다.'));
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        function makeSampleThumbnail(bgColor, fgColor, labelText) {
+          try {
+            var canvas = document.createElement('canvas');
+            canvas.width = 160;
+            canvas.height = 160;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return '';
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, 160, 160);
+            ctx.strokeStyle = fgColor;
+            ctx.lineWidth = 4;
+            ctx.strokeRect(18, 18, 124, 124);
+            ctx.fillStyle = fgColor;
+            ctx.font = 'bold 24px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(labelText, 80, 82);
+            return canvas.toDataURL('image/jpeg', 0.8);
+          } catch (e) {
+            return '';
+          }
         }
 
         function renderStats(items) {
@@ -1088,35 +1482,23 @@
         }
 
         function renderList() {
-          var items = loadItems();
-          renderStats(items);
-
-          var query = searchTerm.trim().toLowerCase();
-          var filtered = items.filter(function (item) {
-            if (currentFilter !== '전체' && item.status !== currentFilter) {
-              return false;
-            }
-            if (!query) return true;
-            return (
-              item.name.toLowerCase().indexOf(query) !== -1 ||
-              item.category.toLowerCase().indexOf(query) !== -1 ||
-              item.location.toLowerCase().indexOf(query) !== -1
-            );
-          });
+          var allItems = loadItems();
+          renderStats(allItems);
+          var filtered = getFilteredItems();
 
           if (filtered.length === 0) {
-            var emptyTitle = items.length === 0
+            var emptyTitle = allItems.length === 0
               ? '등록된 분실물이 없습니다.'
               : '조건에 일치하는 분실물이 없습니다.';
-            var emptyDesc = items.length === 0
-              ? '위 입력칸에 물품명, 분류, 발견 장소를 입력해 첫 분실물을 등록하세요.'
+            var emptyDesc = allItems.length === 0
+              ? '위 입력칸에 물품명, 분류, 발견 장소를 입력하거나 샘플 데이터를 넣어 확인해 보세요.'
               : '필터 상태나 검색어를 변경해 보세요.';
 
             listContainer.innerHTML =
               '<div class="empty-state">' +
                 '<p class="empty-state-title">' + escapeHtml(emptyTitle) + '</p>' +
                 '<p class="empty-state-desc">' + escapeHtml(emptyDesc) + '</p>' +
-                (items.length === 0
+                (allItems.length === 0
                   ? '<button type="button" class="btn btn-secondary btn-sm" id="emptyFocusBtn">첫 분실물 등록하기</button>'
                   : '') +
               '</div>';
@@ -1130,10 +1512,52 @@
             return;
           }
 
+          var placeholderIcon =
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+              '<rect x="3" y="5" width="18" height="14" rx="2"></rect>' +
+              '<circle cx="8.5" cy="10.5" r="1.5"></circle>' +
+              '<path d="M21 16l-5-5-4 4-2-2-7 6"></path>' +
+            '</svg>';
+
           var rowsHtml = filtered
             .map(function (item) {
               var isReturned = item.status === '반환 완료';
               var statusClass = isReturned ? 'is-returned' : 'is-holding';
+              var meta = getExpiryMeta(item);
+
+              var thumbHtml = item.photo
+                ? '<button type="button" class="item-thumb-btn" data-action="preview" data-id="' +
+                    escapeHtml(item.id) +
+                    '" title="사진 크게 보기" aria-label="' +
+                    escapeHtml(item.name) +
+                    ' 사진 크게 보기">' +
+                    '<img class="item-thumb-img" src="' +
+                    escapeHtml(item.photo) +
+                    '" alt="' +
+                    escapeHtml(item.name) +
+                    ' 썸네일" />' +
+                  '</button>'
+                : '<span class="item-thumb-empty" aria-hidden="true">' + placeholderIcon + '</span>';
+
+              var expiryBadgesHtml = '';
+              if (!isReturned) {
+                var ddayClass = meta.isTransferTarget
+                  ? 'is-urgent'
+                  : meta.diffDays <= 3
+                  ? 'is-soon'
+                  : 'is-normal';
+
+                expiryBadgesHtml =
+                  '<div class="badge-group">' +
+                    '<span class="badge badge-dday ' + ddayClass + '">' +
+                      escapeHtml(meta.ddayText) +
+                    '</span>' +
+                    (meta.isTransferTarget
+                      ? '<span class="badge badge-transfer">이관 대상</span>'
+                      : '') +
+                  '</div>';
+              }
+
               var actionHtml = isReturned
                 ? '<button type="button" class="btn btn-ghost-danger" data-action="delete" data-id="' +
                   escapeHtml(item.id) +
@@ -1147,10 +1571,21 @@
 
               return (
                 '<tr>' +
-                  '<td class="item-name-cell">' + escapeHtml(item.name) + '</td>' +
+                  '<td>' +
+                    '<div class="item-cell-wrap">' +
+                      thumbHtml +
+                      '<span class="item-name-cell">' + escapeHtml(item.name) + '</span>' +
+                    '</div>' +
+                  '</td>' +
                   '<td class="meta-text">' + escapeHtml(item.category) + '</td>' +
                   '<td class="meta-text">' + escapeHtml(item.location) + '</td>' +
-                  '<td class="mono-date">' + escapeHtml(formatDisplayDate(item.createdAt)) + '</td>' +
+                  '<td>' +
+                    '<div class="expiry-cell">' +
+                      '<span class="mono-date">등록 ' + escapeHtml(meta.regDate) + '</span>' +
+                      '<span class="mono-date">만료 ' + escapeHtml(meta.expiryDate) + '</span>' +
+                      expiryBadgesHtml +
+                    '</div>' +
+                  '</td>' +
                   '<td><span class="status-text ' + statusClass + '">' + escapeHtml(item.status) + '</span></td>' +
                   '<td><div class="row-actions">' + actionHtml + '</div></td>' +
                 '</tr>'
@@ -1166,7 +1601,7 @@
                     '<th scope="col">물품명</th>' +
                     '<th scope="col">분류</th>' +
                     '<th scope="col">발견 장소</th>' +
-                    '<th scope="col">등록일</th>' +
+                    '<th scope="col">보관 기한 (14일)</th>' +
                     '<th scope="col">상태</th>' +
                     '<th scope="col">관리</th>' +
                   '</tr>' +
@@ -1175,6 +1610,35 @@
               '</table>' +
             '</div>';
         }
+
+        itemPhotoInput.addEventListener('change', function () {
+          registerError.textContent = '';
+          var file = itemPhotoInput.files && itemPhotoInput.files[0];
+          if (!file) {
+            resetPhotoSelection();
+            return;
+          }
+          if (!file.type.startsWith('image/')) {
+            registerError.textContent = '이미지 파일(JPG, PNG, WEBP 등)만 첨부할 수 있습니다.';
+            resetPhotoSelection();
+            return;
+          }
+          compressImageFile(file)
+            .then(function (dataUrl) {
+              pendingPhotoDataUrl = dataUrl;
+              photoFileName.textContent = file.name;
+              photoPreviewImg.src = dataUrl;
+              photoPreviewWrap.hidden = false;
+            })
+            .catch(function (err) {
+              registerError.textContent = err.message || '사진 처리 중 오류가 발생했습니다.';
+              resetPhotoSelection();
+            });
+        });
+
+        clearPhotoBtn.addEventListener('click', function () {
+          resetPhotoSelection();
+        });
 
         registerForm.addEventListener('submit', function (event) {
           event.preventDefault();
@@ -1206,12 +1670,14 @@
             name: name,
             category: category,
             location: location,
+            photo: pendingPhotoDataUrl || '',
             status: '보관중',
-            createdAt: new Date().toISOString()
+            createdAt: getTodayISO()
           });
 
           saveItems(items);
           registerForm.reset();
+          resetPhotoSelection();
           itemNameInput.focus();
           renderList();
         });
@@ -1228,7 +1694,7 @@
             for (var i = 0; i < items.length; i++) {
               if (items[i].id === id) {
                 items[i].status = '반환 완료';
-                items[i].returnedAt = new Date().toISOString();
+                items[i].returnedAt = getTodayISO();
                 break;
               }
             }
@@ -1240,7 +1706,167 @@
             });
             saveItems(updated);
             renderList();
+          } else if (action === 'preview') {
+            var found = items.find(function (item) {
+              return item.id === id;
+            });
+            if (found && found.photo && typeof photoModal.showModal === 'function') {
+              photoModalTitle.textContent = found.name + ' · 첨부 사진';
+              photoModalImg.src = found.photo;
+              photoModal.showModal();
+            }
           }
+        });
+
+        closePhotoModalBtn.addEventListener('click', function () {
+          photoModal.close();
+        });
+
+        photoModal.addEventListener('click', function (event) {
+          if (event.target === photoModal) {
+            photoModal.close();
+          }
+        });
+
+        seedSampleBtn.addEventListener('click', function () {
+          var todayStr = getTodayISO();
+          var samples = [
+            {
+              id: 'sample_earbuds',
+              name: '화이트 무선 이어폰 케이스',
+              category: '전자기기',
+              location: '본관 2층 열람실 창가',
+              photo: makeSampleThumbnail('#eff6ff', '#1d4ed8', 'AUDIO'),
+              status: '보관중',
+              createdAt: todayStr
+            },
+            {
+              id: 'sample_wallet',
+              name: '네이비 반지갑 (학생증 포함)',
+              category: '지갑/카드',
+              location: '학생회관 1층 카페 앞',
+              photo: makeSampleThumbnail('#f0fdfa', '#0f766e', 'WALLET'),
+              status: '보관중',
+              createdAt: addDaysISO(todayStr, -12)
+            },
+            {
+              id: 'sample_umbrella',
+              name: '검정 장우산 (나무 손잡이)',
+              category: '가방/우산',
+              location: '공학관 정문 우산꽂이',
+              photo: makeSampleThumbnail('#fef2f2', '#dc2626', 'UMBRELLA'),
+              status: '보관중',
+              createdAt: addDaysISO(todayStr, -14)
+            },
+            {
+              id: 'sample_tumbler',
+              name: '스테인리스 보온 텀블러 500ml',
+              category: '기타',
+              location: '대강당 3열 좌석',
+              photo: '',
+              status: '보관중',
+              createdAt: addDaysISO(todayStr, -18)
+            },
+            {
+              id: 'sample_textbook',
+              name: '데이터구조 전공서적',
+              category: '서류/도서',
+              location: '중앙도서관 4층 서가',
+              photo: '',
+              status: '반환 완료',
+              createdAt: addDaysISO(todayStr, -9),
+              returnedAt: addDaysISO(todayStr, -4)
+            }
+          ];
+
+          var existing = loadItems();
+          var existingIds = {};
+          existing.forEach(function (item) {
+            existingIds[item.id] = true;
+          });
+
+          var merged = existing.slice();
+          var addedCount = 0;
+          for (var i = samples.length - 1; i >= 0; i--) {
+            if (!existingIds[samples[i].id]) {
+              merged.unshift(samples[i]);
+              addedCount++;
+            }
+          }
+
+          if (addedCount === 0) {
+            // Refresh sample dates if already present
+            merged = existing.map(function (item) {
+              var match = samples.find(function (s) {
+                return s.id === item.id;
+              });
+              return match || item;
+            });
+          }
+
+          saveItems(merged);
+          renderList();
+        });
+
+        function escapeCsvCell(value) {
+          var str = value == null ? '' : String(value);
+          if (/[",\r\n]/.test(str)) {
+            return '"' + str.replace(/"/g, '""') + '"';
+          }
+          return str;
+        }
+
+        exportCsvBtn.addEventListener('click', function () {
+          var items = getFilteredItems();
+          if (items.length === 0) {
+            registerError.textContent = '다운로드할 목록 데이터가 없습니다.';
+            return;
+          }
+          registerError.textContent = '';
+
+          var headers = [
+            '물품명',
+            '분류',
+            '발견 장소',
+            '등록일',
+            '만료일(14일)',
+            'D-Day',
+            '이관 대상',
+            '상태',
+            '사진 첨부',
+            '반환일'
+          ];
+
+          var lines = [headers.map(escapeCsvCell).join(',')];
+          items.forEach(function (item) {
+            var meta = getExpiryMeta(item);
+            var row = [
+              item.name,
+              item.category,
+              item.location,
+              meta.regDate,
+              meta.expiryDate,
+              item.status === '반환 완료' ? '-' : meta.ddayText,
+              meta.isTransferTarget ? '이관 대상' : '해당 없음',
+              item.status,
+              item.photo ? '있음' : '없음',
+              item.returnedAt ? formatDisplayDate(item.returnedAt) : '-'
+            ];
+            lines.push(row.map(escapeCsvCell).join(','));
+          });
+
+          var csvContent = '\uFEFF' + lines.join('\r\n');
+          var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement('a');
+          link.href = url;
+          link.download = '분실물_목록_' + getTodayISO() + '.csv';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
         });
 
         filterButtons.forEach(function (btn) {
@@ -1278,6 +1904,18 @@
           var calcResEl = clone.querySelector('#calcResult');
           if (calcResEl) calcResEl.setAttribute('hidden', '');
 
+          var previewWrapEl = clone.querySelector('#photoPreviewWrap');
+          if (previewWrapEl) previewWrapEl.setAttribute('hidden', '');
+
+          var previewImgEl = clone.querySelector('#photoPreviewImg');
+          if (previewImgEl) previewImgEl.removeAttribute('src');
+
+          var fileNameEl = clone.querySelector('#photoFileName');
+          if (fileNameEl) fileNameEl.textContent = '첨부된 사진 없음 (자동 축소 저장)';
+
+          var modalEl = clone.querySelector('#photoModal');
+          if (modalEl) modalEl.removeAttribute('open');
+
           ['#registerError', '#calcError'].forEach(function (sel) {
             var errEl = clone.querySelector(sel);
             if (errEl) errEl.textContent = '';
@@ -1288,10 +1926,12 @@
             if (statEl) statEl.textContent = '0';
           });
 
-          ['#itemName', '#itemCategory', '#foundLocation', '#searchInput'].forEach(function (sel) {
-            var inp = clone.querySelector(sel);
-            if (inp) inp.removeAttribute('value');
-          });
+          ['#itemName', '#itemCategory', '#foundLocation', '#searchInput', '#itemPhoto'].forEach(
+            function (sel) {
+              var inp = clone.querySelector(sel);
+              if (inp) inp.removeAttribute('value');
+            }
+          );
 
           var htmlContent = '<!doctype html>\n' + clone.outerHTML;
           var blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
